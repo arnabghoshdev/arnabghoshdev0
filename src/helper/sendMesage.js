@@ -26,7 +26,7 @@ export async function sendMessage(name, mobileNo, email, message) {
       port: 465,
       auth: {
         type: "OAuth2",
-        user: "arnabbabon2002@gmail.com",
+        user: "arnabbabon0@gmail.com",
         clientId,
         clientSecret,
         refreshToken,
@@ -36,7 +36,7 @@ export async function sendMessage(name, mobileNo, email, message) {
 
     const mailOptions = {
       from: "Portfolio Message <arnabbabon2002@gmail.com>",
-      to: "arnabg3112@gmail.com",
+      to: "arnabghoshdev0@gmail.com",
       subject: `Message from Portfolio by ${name}`,
       text: `Name: ${name}\n\nMobileNo: ${mobileNo}\n\nEmail:${email}\n\n My message: ${message}`,
       html: `

@@ -23,7 +23,7 @@ const Work3 = () => {
     >
       <div>
         <Link
-          href="https://babon3112.github.io/Currency-Converter/"
+          href="https://arnabghoshdev.github.io/Currency-Converter"
           target="_blank"
         >
           <div className="bg-zinc-50 dark:bg-zinc-800 w-[23rem] rounded-2xl flex flex-col items-center border border-zinc-300 dark:border-zinc-700 overflow-hidden">

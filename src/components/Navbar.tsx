@@ -57,7 +57,7 @@ const Navbar = () => {
         <div className="flex  max-mobile:hidden">
           <DarkModeToggle />
           <Link
-            href={"https://www.linkedin.com/in/babon3112/"}
+            href={"https://www.linkedin.com/in/arnabghoshdev/"}
             target="_blank"
             type="button"
             className="bg-zinc-50 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 px-4 py-3 shadow-sm rounded-full border border-zinc-300 dark:border-zinc-700 hover:shadow-lg hover:transition-all text-lg hover:text-zinc-800 dark:hover:text-zinc-200 duration-100 ease-in-out text-center"

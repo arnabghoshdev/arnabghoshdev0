@@ -68,7 +68,7 @@ const Work9 = () => {
       }`}
     >
       <div className="mobile:mt-0 mt-6">
-        <Link href="https://github.com/Babon3112/portfolio-ag" target="_blank">
+        <Link href="https://github.com/arnabghoshdev/portfolio-ag" target="_blank">
           <div className="bg-zinc-50 dark:bg-zinc-800 w-[23rem] rounded-2xl flex flex-col items-center border border-zinc-300 dark:border-zinc-700 overflow-hidden">
             <div className="w-full h-[15.5rem] overflow-hidden">
               <Image

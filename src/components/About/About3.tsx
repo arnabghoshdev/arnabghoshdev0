@@ -26,11 +26,7 @@ const About3 = () => {
         </h3>
         <h3 className="flex">
           <Mail className="size-5 mr-1" />
-          arnabg3112@gmail.com
-        </h3>
-        <h3 className="flex">
-          <Mail className="size-5 mr-1" />
-          arnabbabon2002@gmail.com
+          arnabghoshdev0@gmail.com
         </h3>
         <h3 className="flex">
           <MapPin className="size-5 mr-1" />

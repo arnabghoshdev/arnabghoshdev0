@@ -23,7 +23,7 @@ const Work6 = () => {
       }`}
     >
       <div className="mobile:mt-0 mt-6">
-        <Link href="https://github.com/Babon3112/VibeCheck" target="_blank">
+        <Link href="https://github.com/arnabghoshdev/VibeCheck" target="_blank" rel="noreferrer">
           <div className="bg-zinc-50 dark:bg-zinc-800 w-[23rem] rounded-2xl flex flex-col items-center border border-zinc-300 dark:border-zinc-700 overflow-hidden">
             <div className="w-full h-[15.5rem] overflow-hidden">
               <Image
@@ -44,7 +44,7 @@ const Work6 = () => {
           </div>
         </Link>
         <div className="border border-zinc-300 dark:border-zinc-700 mt-8 rounded-2xl bg-zinc-50 dark:bg-zinc-800 h-24 w-[23rem] flex justify-center items-center">
-          <Link href="https://github.com/Babon3112" target="_blank">
+          <Link href="https://github.com/arnab-ghosh-dev" target="_blank">
             <div className="text-center text-lg tracking-widest flex items-center justify-center hover:underline decoration-2 space-x-3 hover:space-x-6 transition-all duration-300 text-zinc-800 dark:text-zinc-200 font-semibold">
               <h1 className="transition-all duration-300">GITHUB PROFILE</h1>
               <MoveRight

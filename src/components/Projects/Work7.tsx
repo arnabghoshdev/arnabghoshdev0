@@ -21,7 +21,7 @@ const Work7 = () => {
         showComponent ? "opacity-100" : "opacity-0"
       }`}
     >
-      <Link href="https://babon3112.github.io/Tic-Tac-Toe/" target="_blank">
+      <Link href="https://arnabghoshdev.github.io/Tic-Tac-Toe" target="_blank">
         <div className="bg-zinc-50 dark:bg-zinc-800 w-[23rem] rounded-2xl flex flex-col items-center border border-zinc-300 dark:border-zinc-700 tablet:mr-8 overflow-hidden">
           <div className="w-full h-[22.4rem] overflow-hidden">
             <Image

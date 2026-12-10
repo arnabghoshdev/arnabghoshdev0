@@ -22,7 +22,7 @@ const Work4 = () => {
       }`}
     >
       <div className="tablet:ml-0 mobile:ml-8 max-mobile:mt-8">
-        <Link href="https://babon3112.github.io/Game-of-Life/" target="_blank">
+        <Link href="https://arnabghoshdev.github.io/Game-of-Life" target="_blank">
           <div className="bg-zinc-50 dark:bg-zinc-800 w-[23rem] rounded-2xl flex flex-col items-center border border-zinc-300 dark:border-zinc-700 overflow-hidden">
             <div className="w-full h-[22.4rem] overflow-hidden">
               <Image

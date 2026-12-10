@@ -23,14 +23,14 @@ const Home6 = () => {
       <div className="border border-zinc-300 bg-zinc-50 rounded-xl mt-10 tablet:mt-0 mobile:mt-7 h-52 w-[23rem] mobile:w-[30rem] dark:border-zinc-700 dark:bg-zinc-800">
         <div className="flex justify-evenly items-center border-b border-zinc-300 dark:border-zinc-700 h-[9.1rem]">
           <Link
-            href="https://mail.google.com/mail/u/0/?fs=1&to=arnabg3112@gmail.com&tf=cm"
+            href="https://mail.google.com/mail/u/0/?fs=1&to=arnabghoshdev0@gmail.com&tf=cm"
             target="_blank"
             className="group border border-t-[#c62828] border-l-[#1e88e5] border-b-[#4caf50] border-r-[#fbc02d] rounded-full transition-all duration-200"
           >
             <Gmail height={45} width={45} />
           </Link>
           <Link
-            href="https://www.linkedin.com/in/babon3112"
+            href="https://www.linkedin.com/in/arnabghoshdev"
             target="_blank"
             className="border border-[#0077B5] rounded-full hover:bg-[#0077B5] transition-all duration-200"
           >
@@ -44,7 +44,7 @@ const Home6 = () => {
             <Discord height={45} width={45} />
           </Link>
           <Link
-            href="https://t.me/Babon3112"
+            href="https://t.me/arnabghoshdev"
             target="_blank"
             className="border border-[#24a1de] rounded-full hover:bg-[#24a1de] transition-all duration-200"
           >
@@ -56,13 +56,6 @@ const Home6 = () => {
             className="border border-[#25d366] rounded-full hover:bg-[#25d366] transition-all duration-200"
           >
             <Whatsapp height={45} width={45} />
-          </Link>
-          <Link
-            href="https://mail.google.com/mail/u/0/?fs=1&to=arnabbabon2002@gmail.com&tf=cm"
-            target="_blank"
-            className="group border border-t-[#c62828] border-l-[#1e88e5] border-b-[#4caf50] border-r-[#fbc02d] rounded-full transition-all duration-200"
-          >
-            <Gmail height={45} width={45} />
           </Link>
         </div>
         <div className="flex flex-col items-center my-2">

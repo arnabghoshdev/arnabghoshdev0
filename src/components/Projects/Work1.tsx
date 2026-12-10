@@ -24,7 +24,7 @@ const Work1 = () => {
       <div>
         <div className="border border-zinc-300 dark:border-zinc-700 rounded-2xl bg-zinc-50 dark:bg-zinc-800 h-24 w-[23rem] flex justify-center items-center">
           <Link
-            href="https://github.com/Babon3112?tab=repositories"
+            href="https://github.com/arnabghoshdev?tab=repositories"
             target="_blank"
           >
             <h1 className="text-center text-xl font-semibold tracking-wider hover:tracking-widest transition-all duration-500 text-zinc-900  dark:text-zinc-300">
