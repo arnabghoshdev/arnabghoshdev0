@@ -88,4 +88,4 @@ portfolio-ag/
 
 ## Contact
 
-Feel free to reach out to me through the contact form on my website or via email at [arnabg3112@gmail.com](mailto:arnabg3112@gmail.com).
+Feel free to reach out to me through the contact form on my website or via email at [arnabghoshdev0@gmail.com](mailto:arnabghoshdev0@gmail.com).
