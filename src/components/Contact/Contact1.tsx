@@ -1,150 +1,110 @@
 "use client";
+
 import axios from "axios";
 import { Loader, Send } from "lucide-react";
-import { useEffect, useState } from "react";
+import { FormEvent, useState } from "react";
 import { useToast } from "@/components/ui/use-toast";
 import countryCodes from "@/CountryCodes.json";
 
-const Contact1 = () => {
-  const [showComponent, setShowComponent] = useState(false);
+export default function Contact1() {
   const [name, setName] = useState("");
   const [countryCode, setCountryCode] = useState("+91");
   const [mobileNo, setMobileNo] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
-
   const { toast } = useToast();
 
-  const sendMessage = async (e: any) => {
-    e.preventDefault();
+  const sendMessage = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setLoading(true);
     try {
-      setLoading(true);
-      const fullMobileNo = `${countryCode}${mobileNo}`;
       await axios.post("/api/sendMessage", {
         name,
-        mobileNo: fullMobileNo,
+        mobileNo: `${countryCode}${mobileNo}`,
         email,
         message,
       });
       toast({ title: "Message sent successfully", variant: "default" });
-      setLoading(false);
       setName("");
       setCountryCode("+91");
       setMobileNo("");
       setEmail("");
       setMessage("");
-    } catch (error) {
-      setLoading(false);
+    } catch {
       toast({ title: "Failed to send message", variant: "destructive" });
+    } finally {
+      setLoading(false);
     }
   };
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setShowComponent(true);
-    }, 50);
-
-    return () => clearTimeout(timer);
-  }, []);
-
   return (
-    <div
-      className={`transition-opacity duration-1000 ease-in ${
-        showComponent ? "opacity-100" : "opacity-0"
-      }`}
-    >
-      <div className="w-[23rem] mobile:w-[40rem] border border-zinc-300 bg-zinc-50 rounded-xl py-6 mobile:p-8 text-sm font-medium dark:border-zinc-700 dark:bg-zinc-800">
-        <h1 className="text-2xl font-semibold text-center text-zinc-600 dark:text-zinc-400">
-          GET IN TOUCH
-        </h1>
-        <form
-          className="flex flex-col mx-6 mt-6 space-y-8 justify-center items-center"
-          onSubmit={sendMessage}
-        >
-          <input
-            className="w-full pb-2 border-b focus:outline-none placeholder:tracking-wider placeholder:hover:tracking-widerer placeholder:transition-all placeholder:duration-300 placeholder:font-normal bg-transparent placeholder:dark:text-zinc-500 dark:border-zinc-700 border-zinc-300  dark:text-zinc-400 text-zinc-900"
-            type="text"
-            name="name"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="Enter Your Name"
+    <form className="contact-form" onSubmit={sendMessage}>
+      <label className="form-field">
+        Your name
+        <input
+          type="text"
+          name="name"
+          autoComplete="name"
+          value={name}
+          onChange={(event) => setName(event.target.value)}
+          placeholder="Name"
+          required
+        />
+      </label>
+      <div className="form-field">
+        <label htmlFor="contact-phone">Phone number</label>
+        <div className="phone-fields">
+          <select
+            aria-label="Country calling code"
+            value={countryCode}
+            onChange={(event) => setCountryCode(event.target.value)}
             required
-          />
-          <div className="flex w-full">
-            <select
-              className="appearance-none pb-2 border-b border-zinc-300 dark:border-zinc-700 focus:outline-none cursor-pointer bg-transparent  dark:text-zinc-400 text-zinc-900"
-              value={countryCode}
-              onChange={(e) => setCountryCode(e.target.value)}
-              required
-            >
-              {countryCodes.map((country) => (
-                <option
-                  key={country.code}
-                  value={country.dial_code}
-                  className="bg-zinc-800 p-2"
-                >
-                  {country.code} ({country.dial_code})
-                </option>
-              ))}
-            </select>
-            <input
-              className="remove-arrow w-full pb-2 border-b focus:outline-none placeholder:tracking-wider placeholder:hover:tracking-widerer placeholder:transition-all placeholder:duration-300 placeholder:font-normal bg-transparent placeholder:dark:text-zinc-500 dark:border-zinc-700 border-zinc-300  dark:text-zinc-400 text-zinc-900"
-              type="number"
-              name="mobile"
-              value={mobileNo}
-              onChange={(e) => setMobileNo(e.target.value)}
-              placeholder="Enter Your Mobile No."
-              required
-            />
-          </div>
-          <input
-            className="w-full pb-2 border-b focus:outline-none placeholder:tracking-wider placeholder:hover:tracking-widerer placeholder:transition-all placeholder:duration-300 placeholder:font-normal bg-transparent placeholder:dark:text-zinc-500 dark:border-zinc-700 border-zinc-300  dark:text-zinc-400 text-zinc-900"
-            type="email"
-            name="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="Enter Your Email"
-            required
-          />
-          <textarea
-            className="w-full p-2 h-32 border rounded-2xl focus:outline-none placeholder:tracking-wider placeholder:hover:tracking-widerer placeholder:transition-all placeholder:duration-500 placeholder:font-normal bg-transparent placeholder:dark:text-zinc-500 dark:border-zinc-700 border-zinc-300  dark:text-zinc-400 text-zinc-900"
-            name="message"
-            value={message}
-            onChange={(e) => setMessage(e.target.value)}
-            placeholder="Share Your Feedback..."
-            required
-          />
-          <button
-            className="group contactButton border rounded-2xl w-32 h-16 text-lg overflow-hidden flex justify-center items-center border-zinc-300 dark:border-zinc-700"
-            type="submit"
-            disabled={loading}
           >
-            {loading ? (
-              <>
-                <Loader
-                  color="#ff9954"
-                  className="animate-spin size-8"
-                  strokeWidth={3}
-                />
-              </>
-            ) : (
-              <>
-                <Send
-                  className="sendButton mr-2 size-8 transition-all duration-300 group-hover:fill-[#FF9954] group-hover:rotate-45 group-hover:translate-x-6 group-hover:scale-110 fill-zinc-800 dark:fill-zinc-200"
-                  strokeWidth={0.7}
-                  stroke="#666"
-                />
-                <p className="transition-all duration-300 group-hover:translate-x-20 text-zinc-600 dark:text-zinc-400 font-medium">
-                  Send
-                </p>
-              </>
-            )}
-          </button>
-        </form>
+            {countryCodes.map((country) => (
+              <option key={country.code} value={country.dial_code}>
+                {country.code} ({country.dial_code})
+              </option>
+            ))}
+          </select>
+          <input
+            id="contact-phone"
+            type="tel"
+            name="mobile"
+            autoComplete="tel-national"
+            value={mobileNo}
+            onChange={(event) => setMobileNo(event.target.value)}
+            placeholder="Phone number"
+            required
+          />
+        </div>
       </div>
-    </div>
+      <label className="form-field">
+        Email address
+        <input
+          type="email"
+          name="email"
+          autoComplete="email"
+          value={email}
+          onChange={(event) => setEmail(event.target.value)}
+          placeholder="you@example.com"
+          required
+        />
+      </label>
+      <label className="form-field">
+        Message
+        <textarea
+          name="message"
+          value={message}
+          onChange={(event) => setMessage(event.target.value)}
+          placeholder="Tell me about the role or project"
+          required
+        />
+      </label>
+      <button className="action-button action-button--green" type="submit" disabled={loading}>
+        {loading ? <Loader className="spin-icon" aria-hidden="true" /> : <Send size={16} aria-hidden="true" />}
+        {loading ? "Sending…" : "Send a message"}
+      </button>
+    </form>
   );
-};
-
-export default Contact1;
+}

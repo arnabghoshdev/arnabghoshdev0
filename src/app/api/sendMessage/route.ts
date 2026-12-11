@@ -1,11 +1,7 @@
-// import UserMoodel from "@/models/User.model";
 import { sendMessage } from "@/helper/sendMesage";
-// import dbConnect from "@/lib/dbConnect";
 
 export async function POST(request: Request) {
   try {
-    // await dbConnect();
-
     const { name, mobileNo, email, message } = await request.json();
 
     const emailResponse = await sendMessage(name, mobileNo, email, message);

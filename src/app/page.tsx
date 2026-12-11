@@ -1,39 +1,173 @@
-import Home1 from "@/components/Home/Home1";
-import Home2 from "@/components/Home/Home2";
-import Home3 from "@/components/Home/Home3";
-import Home4 from "@/components/Home/Home4";
-import Home5 from "@/components/Home/Home5";
-import Home6 from "@/components/Home/Home6";
-import Home7 from "@/components/Home/Home7";
-import Home8 from "@/components/Home/Home8";
-import HomeText from "@/components/Home/HomeText";
+import Link from "next/link";
+import ProjectGallery from "@/components/Portfolio/ProjectGallery";
+import { skillGroups } from "@/data/skills";
+import { formatEmploymentDuration, getCompletedEmploymentMonths } from "@/lib/profile";
+
+export const dynamic = "force-dynamic";
 
 export default function Home() {
+  const supportDuration = formatEmploymentDuration(getCompletedEmploymentMonths());
+  const homeExpertiseGroups = skillGroups.filter((group) => group.featuredOnHome);
+
   return (
-    <div className="flex bg-zinc-200 dark:bg-zinc-950">
-      <div className="mx-auto flex flex-col m-20">
-        <div className="flex flex-col tablet:flex-row items-center">
-          <Home1 />
-          <div className="h-[16.5rem] space-y-7">
-            <HomeText />
-            <div className="text-zinc-950 dark:text-zinc-50 flex justify-between mt-5 flex-col mobile:flex-row">
-              <Home2 />
-              <Home3 />
-            </div>
+    <main className="portfolio-main home-page">
+      <section className="home-hero">
+        <div className="home-hero__copy">
+          <p className="eyebrow">Software Engineer · Application Support · Generative AI</p>
+          <h1>
+            Building reliable software. <em>Exploring intelligent systems.</em>
+          </h1>
+          <p className="lead">
+            I&apos;m Arnab Ghosh, a Computer Science graduate with experience in production application support, full-stack development, and API troubleshooting. I&apos;m building my skills in Python and Generative AI through practical projects.
+          </p>
+          <div className="button-row">
+            <Link className="action-button action-button--green" href="/projects">
+              See selected work <span aria-hidden="true">↗</span>
+            </Link>
+            <Link className="action-button" href="/contact">
+              Let&apos;s connect
+            </Link>
           </div>
         </div>
-        <div className="flex flex-col tablet:flex-row justify-between mobile:mt-7 mt-[17.5rem]">
-          <div className="flex tablet:space-x-7 justify-between flex-col mobile:flex-row mt-5 tablet:mt-0">
-            <Home4 />
-            <Home5 />
+        <div className="organic-art" aria-label="Abstract botanical AG illustration">
+          <span className="organic-art__tag organic-art__tag--top">React · Next.js</span>
+          <span className="organic-art__tag organic-art__tag--side">Python</span>
+          <span className="organic-art__tag organic-art__tag--bottom">SQLite · LLMs</span>
+          <div className="organic-art__ring" aria-hidden="true" />
+          <strong aria-hidden="true">AG</strong>
+          <div className="organic-art__caption">
+            <span>Ideas into interfaces</span>
+            <span>Portfolio / 2026</span>
           </div>
-          <Home6 />
         </div>
-        <div className="flex justify-evenly mt-10 flex-col tablet:flex-row mobile:items-center">
-          <Home7 />
-          <Home8 />
+      </section>
+
+      <section className="fact-strip" aria-label="Profile facts">
+        <div>
+          <span>Education</span>
+          <strong>B.Tech · Computer Science &amp; Engineering</strong>
         </div>
-      </div>
-    </div>
+        <div>
+          <span>Focus</span>
+          <strong>Software Engineering &amp; Generative AI</strong>
+        </div>
+        <div>
+          <span>Location</span>
+          <strong>Arambagh · West Bengal</strong>
+        </div>
+      </section>
+
+      <section className="home-experience content-section" aria-labelledby="home-experience-title">
+        <header className="section-heading home-experience__heading">
+          <div>
+            <p className="eyebrow">Career</p>
+            <h2 id="home-experience-title">Professional Experience</h2>
+            <p className="home-experience__description">
+              Hands-on experience supporting production applications, investigating technical incidents, troubleshooting APIs and validating backend data across multiple application modules.
+            </p>
+          </div>
+          <Link className="text-link" href="/about">
+            Explore my experience <span aria-hidden="true">↗</span>
+          </Link>
+        </header>
+        <div className="home-experience__metrics" aria-label="Professional highlights">
+          <div>
+            <strong>{supportDuration}</strong>
+            <p>Since February 2026 · completed calendar months</p>
+          </div>
+          <div>
+            <strong>~25</strong>
+            <p>Support tickets resolved daily</p>
+          </div>
+          <div>
+            <strong>67</strong>
+            <p>Personal best resolved in a single day</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="content-section home-featured-section" aria-labelledby="home-featured-title">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">Featured project · 01</p>
+            <h2 id="home-featured-title">Kanai — Personal AI Companion</h2>
+          </div>
+        </div>
+        <ProjectGallery featuredOnly kanaiOnly />
+      </section>
+
+      <section className="content-section">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">Work / 02</p>
+            <h2>Selected Projects</h2>
+          </div>
+          <Link className="text-link" href="/projects">
+            All projects <span aria-hidden="true">↗</span>
+          </Link>
+        </div>
+        <ProjectGallery featuredOnly excludeKanai />
+      </section>
+
+      <section className="content-section home-expertise" aria-labelledby="home-expertise-title">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">Technical expertise</p>
+            <h2 id="home-expertise-title">Technical Expertise</h2>
+            <p className="home-expertise__description">
+              My technical experience spans software development, production application support, database investigation and emerging AI technologies.
+            </p>
+          </div>
+        </div>
+        <div className="home-expertise__grid">
+          {homeExpertiseGroups.map((group, index) => (
+            <article className="home-expertise__item" key={group.title}>
+              <span className="home-expertise__number">{String(index + 1).padStart(2, "0")}</span>
+              <div className="home-expertise__content">
+                <p className="home-expertise__classification">{group.classification}</p>
+                <h3>{group.title}</h3>
+                <p className="home-expertise__copy">{group.description}</p>
+                <ul className="home-expertise__tags" aria-label={`${group.title} technologies`}>
+                  {group.skills.slice(0, 5).map((technology) => <li key={technology}>{technology}</li>)}
+                </ul>
+                {group.related?.[0] && <Link className="home-expertise__related" href={group.related[0].href}>Related: {group.related[0].label} <span aria-hidden="true">↗</span></Link>}
+              </div>
+            </article>
+          ))}
+        </div>
+        <Link className="text-link home-expertise__link" href="/skills">
+          Explore all technical skills <span aria-hidden="true">↗</span>
+        </Link>
+      </section>
+
+      <section className="home-bottom-callout">
+        <div>
+          <p className="eyebrow">A little more</p>
+          <h2>Production experience and practical software projects.</h2>
+          <p className="home-about-preview__copy">
+            A Computer Science graduate building on production support experience through full-stack work and Generative AI study.
+          </p>
+        </div>
+        <Link className="action-button action-button--green" href="/about">
+          Read my story <span aria-hidden="true">↗</span>
+        </Link>
+      </section>
+
+      <section className="home-contact" aria-labelledby="home-contact-title">
+        <div className="home-contact__copy">
+          <p className="eyebrow">Let&apos;s connect</p>
+          <h2 id="home-contact-title">Let&apos;s Connect</h2>
+          <p>
+            Contact me about software engineering, application support, or Generative AI projects.
+          </p>
+        </div>
+        <div className="home-contact__actions" aria-label="Contact and professional links">
+          <a className="action-button action-button--green" href="mailto:arnabghoshdev0@gmail.com">Send an Email <span aria-hidden="true">↗</span></a>
+          <a className="text-link" href="https://www.linkedin.com/in/arnabghoshdev/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a className="text-link" href="https://github.com/arnabghoshdev" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          <a className="text-link" href="/Arnab%20Ghosh%20Resume.pdf" download="Arnab Ghosh Resume.pdf">View Résumé <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    </main>
   );
 }

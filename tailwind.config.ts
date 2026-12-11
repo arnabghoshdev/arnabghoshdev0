@@ -10,22 +10,6 @@ const config = {
   ],
   prefix: "",
   theme: {
-    fontFamily: {
-      sofia: "Sofia",
-      playwrite: "Playwrite",
-      cookie: "Cookie",
-      revalia: "Revalia",
-    },
-    letterSpacing: {
-      wider: ".075em",
-      widerer: ".15em",
-      widest: ".2em",
-    },
-    screens: {
-      mobile: "675px",
-      tablet: "950px",
-      laptop: "1024px",
-    },
     container: {
       center: true,
       padding: "2rem",

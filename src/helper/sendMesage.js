@@ -35,7 +35,7 @@ export async function sendMessage(name, mobileNo, email, message) {
     });
 
     const mailOptions = {
-      from: "Portfolio Message <arnabbabon2002@gmail.com>",
+      from: "Portfolio Message <arnabbabon0@gmail.com>",
       to: "arnabghoshdev0@gmail.com",
       subject: `Message from Portfolio by ${name}`,
       text: `Name: ${name}\n\nMobileNo: ${mobileNo}\n\nEmail:${email}\n\n My message: ${message}`,

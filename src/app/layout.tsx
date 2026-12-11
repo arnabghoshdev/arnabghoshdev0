@@ -5,9 +5,27 @@ import Footer from "@/components/Footer";
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: "Arnab's Portfolio",
-  description: "The showcase of Arnab Ghosh",
-  icons: "/stac1.png",
+  title: {
+    default: "Arnab Ghosh | Software Engineering, Application Support & Generative AI",
+    template: "%s | Arnab Ghosh",
+  },
+  description:
+    "Portfolio of Arnab Ghosh, a Computer Science graduate with professional experience in production application support, full-stack development, Python, and Generative AI. Explore technical skills, professional experience, and projects including Kanai.",
+  icons: "/favicon.png",
+  openGraph: {
+    title: "Arnab Ghosh | Software Engineering, Application Support & Generative AI",
+    description:
+      "A Computer Science graduate with professional experience in production application support, full-stack development, Python, and Generative AI. Explore technical skills, experience, and projects including Kanai.",
+    siteName: "Arnab Ghosh Portfolio",
+    locale: "en_IN",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "Arnab Ghosh | Software Engineering, Application Support & Generative AI",
+    description:
+      "Production application support, full-stack development, and practical Generative AI projects.",
+  },
 };
 
 export default function RootLayout({
@@ -17,7 +35,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="bg-zinc-200 dark:bg-zinc-950">
+      <body className="portfolio-body">
         <Navbar />
         {children}
         <Toaster />
