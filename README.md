@@ -1,6 +1,6 @@
 # Arnab Ghosh — Portfolio
 
-A personal portfolio presenting my work across software engineering, application support, and Generative AI. The site includes selected projects, technical skills, professional experience, and contact details.
+A personal portfolio for Arnab Ghosh, a Full Stack Developer with enterprise application experience and hands-on software and Generative AI projects. The site includes selected work, technical skills, professional experience, and contact details.
 
 **Live portfolio:** [arnabghoshdev-20.vercel.app](https://arnabghoshdev-20.vercel.app)
 

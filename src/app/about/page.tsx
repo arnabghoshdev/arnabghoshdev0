@@ -1,42 +1,46 @@
 import type { Metadata } from "next";
 import certificates from "@/Certificates.json";
+import { currentEmployment } from "@/lib/profile";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Arnab Ghosh’s career story: production application support, customer-facing problem-solving, software projects, education and ongoing Generative AI learning.",
+    "About Arnab Ghosh, a Full Stack Developer with enterprise application experience and hands-on software and Generative AI projects.",
   openGraph: {
-    title: "About Arnab Ghosh | Software Engineering & Application Support",
+    title: "About Arnab Ghosh | Full Stack Developer",
     description:
-      "A Computer Science graduate building on production support experience through practical software engineering and Generative AI projects.",
+      "A Full Stack Developer combining software projects, enterprise application experience, and Generative AI exploration.",
   },
 };
 
 const experience = [
   {
-    company: "Production application support",
-    role: "L1 Engineer",
-    period: "February 2026 – Present",
+    company: currentEmployment.company,
+    role: currentEmployment.role,
+    period: "11 February 2026 – Present",
+    employment: `${currentEmployment.employmentType} · ${currentEmployment.location}`,
+    category: currentEmployment.category,
     summary:
-      "Production and application support across multiple modules of a school ERP ecosystem, working with users, development, and QA teams to investigate issues and validate fixes.",
+      "Work within a production school ERP ecosystem, investigating application behaviour across frontend interfaces, backend data, REST APIs, and connected modules. Collaborate with development and QA teams to reproduce issues, document findings, and validate fixes that support application reliability and user experience.",
     points: [
-      "Investigate, reproduce, troubleshoot, and resolve application and website issues across modules.",
-      "Resolve around 25 support tickets on a typical day; personal best: 67 in one day.",
-      "Investigate backend data discrepancies with SQL and MongoDB; test REST APIs with Postman, Swagger, and browser Developer Tools.",
-      "Review application logs to support incident investigation and root-cause analysis.",
-      "Execute existing JavaScript operational scripts for student-data migration between school branches.",
-      "Troubleshoot camera, image-capture, QR-scanning, account-access, and Microsoft Teams credential issues.",
-      "Prepare investigation reports and collaborate with development and QA to escalate defects and validate resolutions.",
-      "Use Vector, Strapi CMS, and VS Code in operational workflows; share cross-module knowledge with teammates.",
+      "Investigate and troubleshoot application and website issues across multiple enterprise modules.",
+      "Analyse behaviour across frontend interfaces, REST APIs, backend systems, and databases.",
+      "Validate backend data and investigate inconsistencies using SQL and MongoDB.",
+      "Test REST API requests and responses with Postman, Swagger, and browser Developer Tools; review application logs to support root-cause investigations.",
+      "Execute existing JavaScript-based operational scripts for student-data migration between school branches.",
+      "Investigate camera integration, image capture, QR scanning, authentication, and account-access issues.",
+      "Collaborate with development and QA teams to reproduce defects, share findings, and validate application fixes.",
+      "Prepare technical investigation reports and share cross-module application knowledge.",
+      "Handle approximately 25 technical investigations and resolutions on a typical day.",
     ],
-    tools: ["SQL", "MongoDB", "Postman", "Swagger", "Developer Tools", "Vector", "Strapi", "VS Code"],
+    tools: ["JavaScript", "SQL", "MongoDB", "REST APIs", "Postman", "Swagger", "Browser Developer Tools", "Vector", "Strapi CMS", "VS Code"],
   },
   {
     company: "Realme (LTM Mobile)",
     role: "Customer Advisor",
     period: "January 2025 – May 2025",
     summary:
-      "A customer-facing role that built the communication and practical troubleshooting habits I now use in technical support.",
+      "A customer-facing role that strengthened my understanding of user needs, communication, practical problem-solving, and customer experience.",
     points: [
       "Assisted more than 20 customers daily with product questions and technical concerns.",
       "Provided product guidance, recommendations, and after-sales support.",
@@ -74,9 +78,9 @@ export default function AboutPage() {
     <main className="portfolio-main inner-page">
       <header className="page-heading">
         <p className="eyebrow">About / 03</p>
-        <h1>Software engineering informed by production support.</h1>
+        <h1>Building software with real-world production insight.</h1>
         <p className="lead">
-          I support production applications and build software projects with a focus on clear problem-solving and reliable implementation.
+          I&apos;m a Full Stack Developer combining modern software development, hands-on production application experience, and Generative AI to build reliable, scalable, and meaningful digital solutions.
         </p>
       </header>
 
@@ -87,13 +91,16 @@ export default function AboutPage() {
         </div>
         <div className="about-intro__copy">
           <p>
-            I&apos;m a Computer Science and Engineering graduate with professional experience in application support, technical troubleshooting, and customer-facing problem-solving, alongside a strong interest in software engineering and artificial intelligence.
+            I&apos;m a Computer Science and Engineering graduate and Full Stack Developer at Runtime Solutions (P) Ltd., with hands-on experience working across enterprise application ecosystems, backend data operations, API troubleshooting, and production environments.
           </p>
           <p>
-            Supporting production applications has shown me how software behaves in real environments: API failures, database inconsistencies, and issues that reach users. I work through those problems by gathering context, reproducing what happened, and communicating clear findings.
+            My professional experience gives me practical insight into how software behaves beyond development environments — from API interactions and database integrity to application reliability, debugging, and real-world user requirements.
           </p>
           <p>
-            Alongside my professional responsibilities, I build full-stack applications and explore Generative AI. I focus on software that is reliable, maintainable, and useful to the people who depend on it.
+            I build full-stack applications using modern web technologies and explore Generative AI through hands-on projects. My approach combines structured problem-solving, maintainable software architecture, and user-focused implementation.
+          </p>
+          <p>
+            I&apos;m particularly interested in building intelligent, reliable applications that solve meaningful real-world problems.
           </p>
         </div>
       </section>
@@ -116,14 +123,18 @@ export default function AboutPage() {
                     <p className="eyebrow">{item.company}</p>
                     <h3>{item.role}</h3>
                   </div>
-                  <span className="experience-entry__period">{item.period}</span>
+                <span className="experience-entry__period">
+                  {item.period}
+                  {item.employment && <small>{item.employment}</small>}
+                </span>
                 </div>
+              {item.category && <p className="experience-entry__category">{item.category}</p>}
                 <p className="experience-entry__summary">{item.summary}</p>
                 {index === 0 && (
-                  <div className="experience-metrics" aria-label="Support work summary">
-                    <div><strong>~25</strong><span>tickets on a typical day</span></div>
-                    <div><strong>67</strong><span>tickets resolved in one day</span></div>
-                    <div><strong>Cross-module</strong><span>production support</span></div>
+                  <div className="experience-metrics" aria-label="Professional experience highlights">
+                    <div><strong>67</strong><span>technical issues resolved in a single day</span></div>
+                    <div><strong>~25</strong><span>daily technical investigations and resolutions</span></div>
+                    <div><strong>Cross-module</strong><span>enterprise application experience</span></div>
                   </div>
                 )}
                 <ul className="experience-entry__points">

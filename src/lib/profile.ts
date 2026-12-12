@@ -1,18 +1,31 @@
+export const professionalIdentity =
+  "Full Stack Developer · Software Engineering · Generative AI";
+
+export const currentEmployment = {
+  company: "Runtime Solutions (P) Ltd.",
+  role: "Full Stack Developer - L1 Engineer",
+  employmentType: "Full-time",
+  location: "Mumbai, India",
+  category: "Enterprise Applications & Production Engineering",
+} as const;
+
 export const employmentStart = {
   year: 2026,
   month: 2,
+  day: 11,
 } as const;
 
 /**
- * The exact joining day is not available, so tenure is counted by completed
- * UTC calendar months from February 2026.
+ * Count completed months from the confirmed joining date using UTC so the
+ * homepage duration is consistent across time zones.
  */
 export function getCompletedEmploymentMonths(now = new Date()) {
-  const startMonthIndex = employmentStart.month - 1;
-  const months =
+  let months =
     (now.getUTCFullYear() - employmentStart.year) * 12 +
     now.getUTCMonth() -
-    startMonthIndex;
+    (employmentStart.month - 1);
+
+  if (now.getUTCDate() < employmentStart.day) months -= 1;
 
   return Math.max(0, months);
 }

@@ -23,7 +23,7 @@ export type SkillGroup = {
 export const skillGroups: SkillGroup[] = [
   {
     title: "Production Engineering",
-    description: "Production application support and structured incident investigation.",
+    description: "Enterprise application experience and structured production investigation.",
     classification: "Professional Experience",
     icon: Headset,
     skills: [

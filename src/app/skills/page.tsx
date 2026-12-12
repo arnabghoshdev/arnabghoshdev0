@@ -6,16 +6,16 @@ import { skillGroups } from "@/data/skills";
 export const metadata: Metadata = {
   title: "Engineering & Technical Skills",
   description:
-    "Technical skills across application support, APIs, full-stack development, databases, and Generative AI, organized by practical experience.",
+    "Full-stack development skills, production enterprise application experience, API troubleshooting, databases, and Generative AI work.",
   openGraph: {
     title: "Technical Skills | Arnab Ghosh",
     description:
-      "A categorized view of Arnab Ghosh’s software engineering, application support, and Generative AI skills.",
+      "A categorized view of Arnab Ghosh’s full-stack development, production engineering, and Generative AI skills.",
   },
 };
 
 const classifications = [
-  { label: "Professional Experience", description: "Applied in production application support." },
+  { label: "Professional Experience", description: "Applied in production enterprise applications." },
   { label: "Hands-on Project Experience", description: "Implemented in personal software projects." },
   { label: "Currently Learning", description: "Being developed through study and practice." },
 ];
@@ -27,7 +27,7 @@ export default function SkillsPage() {
         <p className="eyebrow">Engineering / 02</p>
         <h1>Technical Skills</h1>
         <p className="lead">
-          Tools and concepts grouped by where I have used them. LangChain and RAG are part of my current learning; Kanai uses direct provider SDK integrations.
+          Tools and concepts grouped by where I have applied them. LangChain and RAG are part of my current learning; Kanai uses direct provider SDK integrations.
         </p>
       </header>
 

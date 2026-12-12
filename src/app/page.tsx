@@ -1,24 +1,24 @@
 import Link from "next/link";
 import ProjectGallery from "@/components/Portfolio/ProjectGallery";
 import { skillGroups } from "@/data/skills";
-import { formatEmploymentDuration, getCompletedEmploymentMonths } from "@/lib/profile";
+import { formatEmploymentDuration, getCompletedEmploymentMonths, professionalIdentity } from "@/lib/profile";
 
 export const dynamic = "force-dynamic";
 
 export default function Home() {
-  const supportDuration = formatEmploymentDuration(getCompletedEmploymentMonths());
+  const productionExperienceDuration = formatEmploymentDuration(getCompletedEmploymentMonths());
   const homeExpertiseGroups = skillGroups.filter((group) => group.featuredOnHome);
 
   return (
     <main className="portfolio-main home-page">
       <section className="home-hero">
         <div className="home-hero__copy">
-          <p className="eyebrow">Software Engineer · Application Support · Generative AI</p>
+          <p className="eyebrow">{professionalIdentity}</p>
           <h1>
             Building reliable software. <em>Exploring intelligent systems.</em>
           </h1>
           <p className="lead">
-            I&apos;m Arnab Ghosh, a Computer Science graduate with experience in production application support, full-stack development, and API troubleshooting. I&apos;m building my skills in Python and Generative AI through practical projects.
+            I&apos;m Arnab Ghosh, a Full Stack Developer with professional experience in enterprise application environments. I build full-stack products and practical Generative AI projects, bringing production insight to API troubleshooting, backend data, and software reliability.
           </p>
           <div className="button-row">
             <Link className="action-button action-button--green" href="/projects">
@@ -49,7 +49,7 @@ export default function Home() {
         </div>
         <div>
           <span>Focus</span>
-          <strong>Software Engineering &amp; Generative AI</strong>
+          <strong>Full-stack Development &amp; Generative AI</strong>
         </div>
         <div>
           <span>Location</span>
@@ -63,7 +63,7 @@ export default function Home() {
             <p className="eyebrow">Career</p>
             <h2 id="home-experience-title">Professional Experience</h2>
             <p className="home-experience__description">
-              Hands-on experience supporting production applications, investigating technical incidents, troubleshooting APIs and validating backend data across multiple application modules.
+              My Full Stack Developer role brings production insight across enterprise applications, frontend behaviour, REST APIs, and backend data. I work with development and QA teams to investigate issues and validate fixes.
             </p>
           </div>
           <Link className="text-link" href="/about">
@@ -72,16 +72,16 @@ export default function Home() {
         </header>
         <div className="home-experience__metrics" aria-label="Professional highlights">
           <div>
-            <strong>{supportDuration}</strong>
-            <p>Since February 2026 · completed calendar months</p>
+            <strong>{productionExperienceDuration}</strong>
+            <p>Professional production experience</p>
           </div>
           <div>
             <strong>~25</strong>
-            <p>Support tickets resolved daily</p>
+            <p>Daily technical investigations and resolutions</p>
           </div>
           <div>
             <strong>67</strong>
-            <p>Personal best resolved in a single day</p>
+            <p>Technical issues resolved in a single day</p>
           </div>
         </div>
       </section>
@@ -115,7 +115,7 @@ export default function Home() {
             <p className="eyebrow">Technical expertise</p>
             <h2 id="home-expertise-title">Technical Expertise</h2>
             <p className="home-expertise__description">
-              My technical experience spans software development, production application support, database investigation and emerging AI technologies.
+              My technical experience spans full-stack projects, production enterprise systems, backend data investigation, and practical Generative AI work.
             </p>
           </div>
         </div>
@@ -143,9 +143,9 @@ export default function Home() {
       <section className="home-bottom-callout">
         <div>
           <p className="eyebrow">A little more</p>
-          <h2>Production experience and practical software projects.</h2>
+          <h2>Full-stack development with production insight.</h2>
           <p className="home-about-preview__copy">
-            A Computer Science graduate building on production support experience through full-stack work and Generative AI study.
+            I build full-stack applications and explore Generative AI, informed by hands-on experience with enterprise systems, APIs, and real user needs.
           </p>
         </div>
         <Link className="action-button action-button--green" href="/about">
@@ -158,7 +158,7 @@ export default function Home() {
           <p className="eyebrow">Let&apos;s connect</p>
           <h2 id="home-contact-title">Let&apos;s Connect</h2>
           <p>
-            Contact me about software engineering, application support, or Generative AI projects.
+            Contact me about Full Stack Developer opportunities, software projects, or Generative AI applications.
           </p>
         </div>
         <div className="home-contact__actions" aria-label="Contact and professional links">

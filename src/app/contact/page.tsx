@@ -4,11 +4,11 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Contact Arnab Ghosh about software engineering, application support, and Generative AI opportunities.",
+    "Contact Arnab Ghosh about Full Stack Developer opportunities, software projects, and Generative AI applications.",
   openGraph: {
     title: "Contact Arnab Ghosh",
     description:
-      "Get in touch with Arnab Ghosh about software engineering and application support opportunities.",
+      "Get in touch with Arnab Ghosh about full-stack development, software projects, and Generative AI.",
   },
 };
 
@@ -26,8 +26,8 @@ export default function ContactPage() {
       <div className="contact-layout">
         <section className="contact-copy">
           <p className="body-copy">
-            I’m interested in software engineering opportunities and project
-            conversations.
+            I’m open to discussing Full Stack Developer opportunities, software
+            projects, and Generative AI applications.
           </p>
           <div className="contact-details">
             <a href="mailto:arnabghoshdev0@gmail.com">
