@@ -21,17 +21,14 @@ const experience = [
     employment: `${currentEmployment.employmentType} · ${currentEmployment.location}`,
     category: currentEmployment.category,
     summary:
-      "Work within a production school ERP ecosystem, investigating application behaviour across frontend interfaces, backend data, REST APIs, and connected modules. Collaborate with development and QA teams to reproduce issues, document findings, and validate fixes that support application reliability and user experience.",
+      "Work across a production school ERP ecosystem, analysing application behaviour, APIs, and backend data across connected modules. Collaborate with development and QA teams to reproduce defects, document findings, and validate fixes.",
     points: [
-      "Investigate and troubleshoot application and website issues across multiple enterprise modules.",
-      "Analyse behaviour across frontend interfaces, REST APIs, backend systems, and databases.",
-      "Validate backend data and investigate inconsistencies using SQL and MongoDB.",
-      "Test REST API requests and responses with Postman, Swagger, and browser Developer Tools; review application logs to support root-cause investigations.",
+      "Debug application behaviour across frontend interfaces, REST APIs, backend systems, and connected enterprise modules.",
+      "Validate data and investigate inconsistencies using SQL and MongoDB; test API requests with Postman, Swagger, and browser Developer Tools.",
+      "Review application logs and share evidence to support structured root-cause investigations.",
       "Execute existing JavaScript-based operational scripts for student-data migration between school branches.",
-      "Investigate camera integration, image capture, QR scanning, authentication, and account-access issues.",
-      "Collaborate with development and QA teams to reproduce defects, share findings, and validate application fixes.",
-      "Prepare technical investigation reports and share cross-module application knowledge.",
-      "Handle approximately 25 technical investigations and resolutions on a typical day.",
+      "Investigate camera, image capture, QR scanning, authentication, and account-access workflows.",
+      "Work with development and QA teams to reproduce defects, communicate technical findings, and validate fixes; prepare investigation reports and share cross-module knowledge.",
     ],
     tools: ["JavaScript", "SQL", "MongoDB", "REST APIs", "Postman", "Swagger", "Browser Developer Tools", "Vector", "Strapi CMS", "VS Code"],
   },
@@ -131,7 +128,7 @@ export default function AboutPage() {
               {item.category && <p className="experience-entry__category">{item.category}</p>}
                 <p className="experience-entry__summary">{item.summary}</p>
                 {index === 0 && (
-                  <div className="experience-metrics" aria-label="Professional experience highlights">
+                  <div className="experience-metrics experience-metrics--quiet" aria-label="Professional experience highlights">
                     <div><strong>67</strong><span>technical issues resolved in a single day</span></div>
                     <div><strong>~25</strong><span>daily technical investigations and resolutions</span></div>
                     <div><strong>Cross-module</strong><span>enterprise application experience</span></div>

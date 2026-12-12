@@ -1,5 +1,5 @@
 export const professionalIdentity =
-  "Full Stack Developer · Software Engineering · Generative AI";
+  "Full Stack Developer | Software Engineering | Generative AI";
 
 export const currentEmployment = {
   company: "Runtime Solutions (P) Ltd.",

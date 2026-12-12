@@ -4,11 +4,11 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Contact Arnab Ghosh about Full Stack Developer opportunities, software projects, and Generative AI applications.",
+    "Contact Arnab Ghosh about Full Stack Developer, Software Engineer, Frontend Developer, Backend Developer, and Generative AI opportunities.",
   openGraph: {
     title: "Contact Arnab Ghosh",
     description:
-      "Get in touch with Arnab Ghosh about full-stack development, software projects, and Generative AI.",
+      "Get in touch with Arnab Ghosh about Full Stack Developer, Software Engineer, Frontend Developer, Backend Developer, and Generative AI opportunities.",
   },
 };
 
@@ -19,15 +19,17 @@ export default function ContactPage() {
         <p className="eyebrow">Contact / 04</p>
         <h1>Let’s connect.</h1>
         <p className="lead">
-          For software engineering opportunities, project discussions, or
-          professional introductions.
+          For Full Stack Developer, Software Engineer, Frontend Developer,
+          Backend Developer, Generative AI opportunities, and other suitable
+          technical roles.
         </p>
       </header>
       <div className="contact-layout">
         <section className="contact-copy">
           <p className="body-copy">
-            I’m open to discussing Full Stack Developer opportunities, software
-            projects, and Generative AI applications.
+            I’m open to Full Stack Developer, Software Engineer, Frontend
+            Developer, Backend Developer, and Generative AI opportunities, as
+            well as other suitable technical roles.
           </p>
           <div className="contact-details">
             <a href="mailto:arnabghoshdev0@gmail.com">

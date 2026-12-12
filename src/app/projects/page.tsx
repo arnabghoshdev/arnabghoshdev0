@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import ProjectGallery from "@/components/Portfolio/ProjectGallery";
 
 export const metadata: Metadata = {
-  title: "Selected Projects",
+  title: "Software Projects",
   description:
-    "Explore Arnab Ghosh’s software projects, including Kanai, a Python command-line AI companion, full-stack web applications, and browser tools.",
+    "Explore Full Stack Developer Arnab Ghosh’s software projects: Kanai, full-stack web applications, and interactive browser experiments, with implementation notes and links.",
   openGraph: {
-    title: "Selected Projects | Arnab Ghosh",
+    title: "Software Projects | Arnab Ghosh",
     description:
-      "Project notes, technologies, implemented features, repositories, and available live applications.",
+      "Full-stack and Generative AI projects with their objectives, technologies, implemented features, repositories, and available live applications.",
   },
 };
 

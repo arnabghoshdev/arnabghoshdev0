@@ -560,6 +560,10 @@ select:focus-visible {
 .experience-metrics > div { display: grid; gap: 4px; padding: 12px; border: 1px solid var(--pastel-line); background: var(--pastel-paper); }
 .experience-metrics strong { color: var(--pastel-lime); font-size: 19px; letter-spacing: -.04em; }
 .experience-metrics span { color: var(--pastel-muted); font-size: 10px; }
+.experience-metrics--quiet { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 11px; }
+.experience-metrics--quiet > div { display: inline-flex; align-items: baseline; gap: 6px; padding: 0; border: 0; background: transparent; }
+.experience-metrics--quiet strong { color: var(--pastel-muted); font-size: 12px; font-weight: 600; letter-spacing: 0; }
+.experience-metrics--quiet span { font-size: 10px; }
 .experience-entry__points { display: grid; gap: 8px; margin: 17px 0 0; padding-left: 17px; color: var(--pastel-muted); font-size: 12px; line-height: 1.65; }
 .experience-entry__points li::marker { color: var(--pastel-green); }
 .experience-entry__tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
@@ -702,6 +706,7 @@ select:focus-visible {
   font-size: 13px;
   line-height: 1.7;
 }
+.home-experience__tenure { margin: 14px 0 0; color: var(--pastel-muted); font: 9px ui-monospace, monospace; letter-spacing: .04em; }
 .home-experience__metrics {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

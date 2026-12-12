@@ -15,10 +15,10 @@ export default function Home() {
         <div className="home-hero__copy">
           <p className="eyebrow">{professionalIdentity}</p>
           <h1>
-            Building reliable software. <em>Exploring intelligent systems.</em>
+            Full Stack Developer. <em>Building reliable software.</em>
           </h1>
           <p className="lead">
-            I&apos;m Arnab Ghosh, a Full Stack Developer with professional experience in enterprise application environments. I build full-stack products and practical Generative AI projects, bringing production insight to API troubleshooting, backend data, and software reliability.
+            I&apos;m Arnab Ghosh. I build full-stack products and practical Generative AI projects, with professional experience across enterprise applications, APIs, and backend data.
           </p>
           <div className="button-row">
             <Link className="action-button action-button--green" href="/projects">
@@ -54,35 +54,6 @@ export default function Home() {
         <div>
           <span>Location</span>
           <strong>Arambagh · West Bengal</strong>
-        </div>
-      </section>
-
-      <section className="home-experience content-section" aria-labelledby="home-experience-title">
-        <header className="section-heading home-experience__heading">
-          <div>
-            <p className="eyebrow">Career</p>
-            <h2 id="home-experience-title">Professional Experience</h2>
-            <p className="home-experience__description">
-              My Full Stack Developer role brings production insight across enterprise applications, frontend behaviour, REST APIs, and backend data. I work with development and QA teams to investigate issues and validate fixes.
-            </p>
-          </div>
-          <Link className="text-link" href="/about">
-            Explore my experience <span aria-hidden="true">↗</span>
-          </Link>
-        </header>
-        <div className="home-experience__metrics" aria-label="Professional highlights">
-          <div>
-            <strong>{productionExperienceDuration}</strong>
-            <p>Professional production experience</p>
-          </div>
-          <div>
-            <strong>~25</strong>
-            <p>Daily technical investigations and resolutions</p>
-          </div>
-          <div>
-            <strong>67</strong>
-            <p>Technical issues resolved in a single day</p>
-          </div>
         </div>
       </section>
 
@@ -138,6 +109,22 @@ export default function Home() {
         <Link className="text-link home-expertise__link" href="/skills">
           Explore all technical skills <span aria-hidden="true">↗</span>
         </Link>
+      </section>
+
+      <section className="home-experience content-section" aria-labelledby="home-experience-title">
+        <header className="section-heading home-experience__heading">
+          <div>
+            <p className="eyebrow">Engineering in production</p>
+            <h2 id="home-experience-title">Enterprise experience, applied to engineering.</h2>
+            <p className="home-experience__description">
+              My Full Stack Developer role gives me practical context for debugging application behaviour, analysing APIs and data, and collaborating with development and QA teams across an enterprise system.
+            </p>
+          </div>
+          <Link className="text-link" href="/about#experience-title">
+            Explore my experience <span aria-hidden="true">↗</span>
+          </Link>
+        </header>
+        <p className="home-experience__tenure">{productionExperienceDuration} in a production enterprise environment</p>
       </section>
 
       <section className="home-bottom-callout">

@@ -6,11 +6,11 @@ import { skillGroups } from "@/data/skills";
 export const metadata: Metadata = {
   title: "Engineering & Technical Skills",
   description:
-    "Full-stack development skills, production enterprise application experience, API troubleshooting, databases, and Generative AI work.",
+    "Full Stack Developer skills across frontend and backend engineering, databases, Generative AI, software tools, and enterprise application reliability.",
   openGraph: {
     title: "Technical Skills | Arnab Ghosh",
     description:
-      "A categorized view of Arnab Ghosh’s full-stack development, production engineering, and Generative AI skills.",
+      "A categorized view of Arnab Ghosh’s full-stack development, software engineering, Generative AI projects, and professional enterprise experience.",
   },
 };
 
